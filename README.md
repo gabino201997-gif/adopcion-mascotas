@@ -1,60 +1,224 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema Web de Adopción de Mascotas
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema web desarrollado en Laravel para gestionar el registro, visualización y adopción de mascotas. El proyecto utiliza Docker para facilitar la instalación del entorno, MariaDB como base de datos y Cloudinary para el almacenamiento de imágenes.
 
-## About Laravel
+## Requisitos
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+* Docker
+* Docker Compose
+* Git
+* Composer
+* PHP 8.x
+* Laravel
+* MariaDB
+* Cuenta de Cloudinary
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tecnologías utilizadas
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* Laravel: framework principal del backend.
+* PHP: lenguaje de programación.
+* MariaDB: sistema gestor de base de datos.
+* Docker: contenedorización del entorno.
+* Docker Compose: orquestación de servicios.
+* Cloudinary: almacenamiento de imágenes.
+* PHPUnit: ejecución de pruebas.
+* Blade: motor de vistas de Laravel.
 
-## Learning Laravel
+## Instalación local
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Clonar el repositorio
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+git clone URL_DEL_REPOSITORIO
+cd nombre-del-proyecto
+```
 
-## Laravel Sponsors
+### Copiar archivo de entorno
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+cp .env.example .env
+```
 
-### Premium Partners
+### Levantar contenedores Docker
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+docker compose up -d --build
+```
 
-## Contributing
+### Instalar dependencias
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+docker compose exec app composer install
+```
 
-## Code of Conduct
+### Generar clave de Laravel
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+docker compose exec app php artisan key:generate
+```
 
-## Security Vulnerabilities
+## Configuración del archivo .env
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```env
+APP_NAME="Sistema Adopcion Mascotas"
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost
 
-## License
+DB_CONNECTION=mysql
+DB_HOST=db
+DB_PORT=3306
+DB_DATABASE=mascotas_db
+DB_USERNAME=root
+DB_PASSWORD=root
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+CLOUDINARY_CLOUD_NAME=tu_cloud_name
+CLOUDINARY_API_KEY=tu_api_key
+CLOUDINARY_API_SECRET=tu_api_secret
+CLOUDINARY_URL=cloudinary://API_KEY:API_SECRET@CLOUD_NAME
+```
 
+## Docker y Docker Compose
+
+Servicios utilizados:
+
+* app: aplicación Laravel.
+* db: base de datos MariaDB.
+* webserver: servidor web.
+
+Comandos principales:
+
+```bash
+docker compose up -d
+docker compose down
+docker compose restart
+docker ps
+```
+
+## Migraciones
+
+```bash
+docker compose exec app php artisan migrate
+```
+
+Recrear base de datos:
+
+```bash
+docker compose exec app php artisan migrate:fresh
+```
+
+## Seeders
+
+```bash
+docker compose exec app php artisan db:seed
+```
+
+Migraciones + seeders:
+
+```bash
+docker compose exec app php artisan migrate:fresh --seed
+```
+
+## Ejecución de pruebas
+
+```bash
+docker compose exec app php artisan test
+```
+
+o
+
+```bash
+docker compose exec app ./vendor/bin/phpunit
+```
+
+## Uso de Cloudinary
+
+Variables necesarias:
+
+```env
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+CLOUDINARY_URL=
+```
+
+Flujo:
+
+1. El usuario selecciona una imagen.
+2. Laravel recibe el archivo.
+3. Cloudinary almacena la imagen.
+4. Se obtiene la URL pública.
+5. La URL se guarda en MariaDB.
+6. La aplicación muestra la imagen desde Cloudinary.
+
+## Estructura general del proyecto
+
+```txt
+app/
+bootstrap/
+config/
+database/
+public/
+resources/
+routes/
+storage/
+tests/
+
+Dockerfile
+docker-compose.yml
+.env
+README.md
+```
+
+## Solución de problemas frecuentes
+
+### Error de conexión a la base de datos
+
+Verificar:
+
+```env
+DB_HOST=db
+DB_PORT=3306
+DB_DATABASE=mascotas_db
+DB_USERNAME=root
+DB_PASSWORD=root
+```
+
+Luego:
+
+```bash
+docker compose restart
+```
+
+### Error APP_KEY no configurada
+
+```bash
+docker compose exec app php artisan key:generate
+```
+
+### Error al ejecutar migraciones
+
+```bash
+docker ps
+docker compose exec app php artisan migrate
+```
+
+### Problemas con Cloudinary
+
+Verificar:
+
+```env
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+```
+
+### Limpiar caché
+
+```bash
+docker compose exec app php artisan config:clear
+docker compose exec app php artisan cache:clear
+docker compose exec app php artisan route:clear
+docker compose exec app php artisan view:clear
+```
